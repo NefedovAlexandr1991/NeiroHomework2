@@ -189,3 +189,67 @@ DEBUG:urllib3.connectionpool:https://ngw.devices.sberbank.ru:9443 "POST /api/v2/
 DEBUG:urllib3.connectionpool:Starting new HTTPS connection (1): api.giga.chat:443
 DEBUG:urllib3.connectionpool:https://api.giga.chat:443 "POST /v1/chat/completions HTTP/1.1" 200 None
 INFO:root:Промпт отправлен Сколько лет живут черепахи?. Ответ получен Продолжительность жизни черепах зависит от их вида. Морские черепахи обычно живут около 30-50 лет, сухопутные — 50-100 лет, а некоторые крупные виды, например, гигантская слоновая черепаха, могут доживать до 150 лет и даже дольше.
+DEBUG:asyncio:Using proactor: IocpProactor
+DEBUG:urllib3.connectionpool:Starting new HTTPS connection (1): ngw.devices.sberbank.ru:9443
+DEBUG:urllib3.connectionpool:https://ngw.devices.sberbank.ru:9443 "POST /api/v2/oauth HTTP/1.1" 200 1279
+DEBUG:urllib3.connectionpool:Starting new HTTPS connection (1): api.giga.chat:443
+DEBUG:urllib3.connectionpool:https://api.giga.chat:443 "POST /v1/chat/completions HTTP/1.1" 200 None
+INFO:root:Промпт отправлен Какая погода в Москве?. Ответ получен У меня нет доступа к данным о текущей погоде. Вы можете посмотреть погоду в Москве на сайтах погодных служб, таких как Яндекс.Погода, Гисметео или в мобильных приложениях прогноза погоды.
+DEBUG:urllib3.connectionpool:Starting new HTTPS connection (1): ngw.devices.sberbank.ru:9443
+DEBUG:urllib3.connectionpool:https://ngw.devices.sberbank.ru:9443 "POST /api/v2/oauth HTTP/1.1" 200 1279
+DEBUG:urllib3.connectionpool:Starting new HTTPS connection (1): api.giga.chat:443
+DEBUG:urllib3.connectionpool:https://api.giga.chat:443 "POST /v1/chat/completions HTTP/1.1" 200 None
+INFO:root:Промпт отправлен Как дела?. Ответ получен У меня всё хорошо, спасибо! Готов помочь тебе с любыми вопросами.
+INFO:root:Промпт отправлен Как дела?. Ответ получен У меня всё хорошо, спасибо! Готов помочь тебе с любыми вопросами.
+DEBUG:asyncio:Using proactor: IocpProactor
+DEBUG:urllib3.connectionpool:Starting new HTTPS connection (1): ngw.devices.sberbank.ru:9443
+DEBUG:urllib3.connectionpool:Starting new HTTPS connection (1): ngw.devices.sberbank.ru:9443
+DEBUG:urllib3.connectionpool:https://ngw.devices.sberbank.ru:9443 "POST /api/v2/oauth HTTP/1.1" 200 1279
+DEBUG:urllib3.connectionpool:Starting new HTTPS connection (1): api.giga.chat:443
+DEBUG:urllib3.connectionpool:https://api.giga.chat:443 "POST /v1/chat/completions HTTP/1.1" 401 40
+ERROR:root:Ошибка backend, обратитесь к администратору: Внутренняя ошибка сервиса, обратитесь к администратору: 401
+DEBUG:urllib3.connectionpool:Starting new HTTPS connection (1): ngw.devices.sberbank.ru:9443
+DEBUG:urllib3.connectionpool:https://ngw.devices.sberbank.ru:9443 "POST /api/v2/oauth HTTP/1.1" 200 1279
+DEBUG:urllib3.connectionpool:Starting new HTTPS connection (1): api.giga.chat:443
+DEBUG:urllib3.connectionpool:https://api.giga.chat:443 "POST /v1/chat/completions HTTP/1.1" 401 40
+ERROR:root:Ошибка backend, обратитесь к администратору: Внутренняя ошибка сервиса, обратитесь к администратору: 401
+DEBUG:urllib3.connectionpool:Starting new HTTPS connection (1): ngw.devices.sberbank.ru:9443
+DEBUG:urllib3.connectionpool:https://ngw.devices.sberbank.ru:9443 "POST /api/v2/oauth HTTP/1.1" 200 1279
+DEBUG:urllib3.connectionpool:Starting new HTTPS connection (1): api.giga.chat:443
+DEBUG:urllib3.connectionpool:https://api.giga.chat:443 "POST /v1/chat/completions HTTP/1.1" 401 40
+ERROR:root:Ошибка backend, обратитесь к администратору: Внутренняя ошибка сервиса, обратитесь к администратору: 401
+DEBUG:urllib3.connectionpool:Starting new HTTPS connection (1): ngw.devices.sberbank.ru:9443
+DEBUG:urllib3.connectionpool:https://ngw.devices.sberbank.ru:9443 "POST /api/v2/oauth HTTP/1.1" 200 1279
+DEBUG:urllib3.connectionpool:Starting new HTTPS connection (1): api.giga.chat:443
+DEBUG:urllib3.connectionpool:https://api.giga.chat:443 "POST /v1/chat/completions HTTP/1.1" 401 40
+ERROR:root:Ошибка backend, обратитесь к администратору: Внутренняя ошибка сервиса, обратитесь к администратору: 401
+DEBUG:urllib3.connectionpool:Starting new HTTPS connection (1): ngw.devices.sberbank.ru:9443
+DEBUG:urllib3.connectionpool:https://ngw.devices.sberbank.ru:9443 "POST /api/v2/oauth HTTP/1.1" 200 1279
+DEBUG:urllib3.connectionpool:Starting new HTTPS connection (1): api.giga.chat:443
+DEBUG:urllib3.connectionpool:https://api.giga.chat:443 "POST /v1/chat/completions HTTP/1.1" 401 40
+ERROR:root:Ошибка backend, обратитесь к администратору: Внутренняя ошибка сервиса, обратитесь к администратору: 401
+DEBUG:urllib3.connectionpool:Starting new HTTPS connection (1): ngw.devices.sberbank.ru:9443
+DEBUG:urllib3.connectionpool:https://ngw.devices.sberbank.ru:9443 "POST /api/v2/oauth HTTP/1.1" 200 1279
+DEBUG:urllib3.connectionpool:Starting new HTTPS connection (1): api.giga.chat:443
+DEBUG:urllib3.connectionpool:https://api.giga.chat:443 "POST /v1/chat/completions HTTP/1.1" 401 40
+ERROR:root:Ошибка backend, обратитесь к администратору: Внутренняя ошибка сервиса, обратитесь к администратору: 401
+DEBUG:urllib3.connectionpool:Starting new HTTPS connection (1): ngw.devices.sberbank.ru:9443
+DEBUG:urllib3.connectionpool:https://ngw.devices.sberbank.ru:9443 "POST /api/v2/oauth HTTP/1.1" 200 1279
+DEBUG:urllib3.connectionpool:Starting new HTTPS connection (1): api.giga.chat:443
+DEBUG:urllib3.connectionpool:https://api.giga.chat:443 "POST /v1/chat/completions HTTP/1.1" 401 40
+ERROR:root:Ошибка backend, обратитесь к администратору: Внутренняя ошибка сервиса, обратитесь к администратору: 401
+DEBUG:asyncio:Using proactor: IocpProactor
+DEBUG:urllib3.connectionpool:Starting new HTTPS connection (1): ngw.devices.sberbank.ru:9443
+DEBUG:urllib3.connectionpool:https://ngw.devices.sberbank.ru:9443 "POST /api/v2/oauth HTTP/1.1" 200 1279
+DEBUG:urllib3.connectionpool:Starting new HTTPS connection (1): api.giga.chat:443
+DEBUG:urllib3.connectionpool:https://api.giga.chat:443 "POST /v1/chat/completions HTTP/1.1" 200 None
+INFO:root:Промпт отправлен Сколько лет живут черепахи?. Ответ получен Продолжительность жизни черепах зависит от их вида. Морские черепахи обычно живут около 30-50 лет, сухопутные — 50-100 лет, а некоторые крупные виды, например, гигантская слоновая черепаха, могут доживать до 150 лет и более.
+DEBUG:urllib3.connectionpool:Starting new HTTPS connection (1): ngw.devices.sberbank.ru:9443
+DEBUG:asyncio:Using proactor: IocpProactor
+DEBUG:urllib3.connectionpool:Starting new HTTPS connection (1): ngw.devices.sberbank.ru:9443
+DEBUG:urllib3.connectionpool:Starting new HTTPS connection (1): ngw.devices.sberbank.ru:9443
+DEBUG:urllib3.connectionpool:Starting new HTTPS connection (1): ngw.devices.sberbank.ru:9443
+DEBUG:asyncio:Using proactor: IocpProactor
+DEBUG:urllib3.connectionpool:Starting new HTTPS connection (1): ngw.devices.sberbank.ru:9443
+DEBUG:urllib3.connectionpool:Starting new HTTPS connection (1): ngw.devices.sberbank.ru:9443
+DEBUG:urllib3.connectionpool:Starting new HTTPS connection (1): ngw.devices.sberbank.ru:9443

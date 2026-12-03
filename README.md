@@ -1,6 +1,70 @@
+## Структура проекта
+
+```
+.
+├── api/                  # API endpoints (FastAPI)
+│   ├── __init__.py
+│   └── endpoint.py
+├── cache/                # Кэширование токенов GigaChat
+│   ├── __init__.py
+│   └── cache.py
+├── configs/              # Конфигурация LLM
+│   └── llms_configs.json
+├── llm/                  # Модуль работы с LLM (GigaChat)
+│   ├── __init__.py
+│   └── llm.py
+├── services/             # Сервисный слой и исключения
+│   ├── __init__.py
+│   ├── answer_service.py
+│   └── exceptions.py
+├── main.py               # Точка входа приложения
+├── requirements.txt      # Зависимости проекта
+├── .github/workflows/    # CI/CD pipeline
+│   └── ci.yml
+└── README.md
+```
+
 ## Запуск проекта
 
 Из командной строки: python main.py
+
+## API документация
+
+### POST `/`
+
+Отправляет промпт GigaChat модели и получает ответ.
+
+**Request Body:**
+
+| Поле | Тип | Описание |
+|------|-----|----------|
+| `text` | string | Промпт к модели (мин. 3 символа, макс. 1000 символов) |
+
+**Пример запроса:**
+
+```json
+{
+  "text": "Какая погода в Москве?"
+}
+```
+
+**Успешный ответ (200 OK):**
+
+```json
+{
+  "message": "Ответ от GigaChat модели"
+}
+```
+
+## Коды ошибок
+
+| Код | Название | Описание |
+|-----|----------|----------|
+| 400 | Bad Request | Неверный формат запроса (ошибка валидации Pydantic) |
+| 429 | Too Many Requests | Превышен лимит запросов к GigaChat API |
+| 502 | Bad Gateway | Ошибка внешнего сервиса (GigaChat API вернул 5xx) |
+| 503 | Service Unavailable | Внутренняя ошибка backend (LLM сервис вернул 4xx) |
+| 504 | Gateway Timeout | Ошибка парсинга ответа от GigaChat (некорректная структура JSON) |
 
 ## Описание 3-х проверок сценария
 
@@ -10,7 +74,7 @@
 
 2. Слишком длинный ввод, более 1000 символов
 
-Вывод сообщения об ошибке: String should have at least 1000 characters
+Вывод сообщения об ошибке: String should have at most 1000 characters
 
 3. Нормальный ввод
 

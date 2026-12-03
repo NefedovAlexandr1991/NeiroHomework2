@@ -1,0 +1,6 @@
+{
+  "api_url": "https://api.giga.chat/v1/chat/completions",
+  "model_name": "GigaChat-2",
+  "temperature": 0.3,
+  "system_prompt": "Ты помощник. Отвечай коротко и по существу."
+}

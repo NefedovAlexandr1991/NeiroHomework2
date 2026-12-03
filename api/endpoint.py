@@ -1,5 +1,7 @@
 from fastapi import FastAPI, HTTPException
 from llm.llm import get_token, ask
+from services.exceptions import LLMServiceError, LLMExternalServiceError, LLMRateLimitError, LLMResponseParseError
+from services.answer_service import parse_response
 from pydantic import BaseModel, Field, constr, conint
 import logging
 
@@ -17,15 +19,22 @@ class Prompt(BaseModel):
 
 @app.post("/")
 async def ans(prompt: Prompt):
-    #token = get_token(url, key)
-    response = ask(prompt.text, model="GigaChat-2", temperature = 0.3)
-    #print(response.status_code)
-    if response.status_code == 400 or response.status_code == 401 or response.status_code == 403 or response.status_code == 404:
-        logging.error(f'Произошла ошибка {response.status_code}')
-        raise HTTPException(status_code=response.status_code, detail="Item not found 4xx")
-    elif response.status_code == 500 or response.status_code == 501 or response.status_code == 502 or response.status_code == 503 or response.status_code == 504:
-        logging.error(f'Произошла ошибка {response.status_code}')
-        raise HTTPException(status_code=response.status_code, detail="Item not found 5xx")
-    else:
-        logging.info(f'Промпт отправлен {prompt.text}. Ответ получен {response.json()["choices"][0]["message"]["content"]}')
-        return {"message": response.json()["choices"][0]["message"]["content"]}
+    try:
+        response = ask(prompt.text)
+    except LLMServiceError as e:
+        logging.error(f'Ошибка backend, обратитесь к администратору: {e}')
+        raise HTTPException(status_code=503, detail=str(e))
+    except LLMExternalServiceError as e:
+        logging.error(f'Ошибка провайдера LLM: {e}')
+        raise HTTPException(status_code=502, detail=str(e))
+    except LLMRateLimitError as e:
+        logging.error(f'Превышен лимит запросов: {e}')
+        raise HTTPException(status_code=429, detail=str(e))
+
+    try:
+        content = parse_response(response)
+    except LLMResponseParseError as e:
+        logging.error(f'Ошибка парсинга ответа: {e}')
+        raise HTTPException(status_code=504, detail=str(e))
+    logging.info(f'Промпт отправлен {prompt.text}. Ответ получен {content}')
+    return {"message": content}
